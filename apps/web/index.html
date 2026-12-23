@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN" data-season="winter" data-mode="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <title>deservehy — 个人技术小站</title>
+    <script>
+      (function () {
+        var SK = 'deservehy-season';
+        var MK = 'deservehy-mode';
+        var SEASONS = { spring: 1, summer: 1, autumn: 1, winter: 1 };
+        var MODES = { light: 1, dark: 1 };
+        var COLORS = {
+          'spring-light': '#FFFFFF',
+          'spring-dark': '#15161B',
+          'summer-light': '#FFFFFF',
+          'summer-dark': '#12181E',
+          'autumn-light': '#FFFFFF',
+          'autumn-dark': '#17171B',
+          'winter-light': '#FFFFFF',
+          'winter-dark': '#131720',
+        };
+        function autoSeason() {
+          var m = new Date().getMonth() + 1;
+          if (m >= 3 && m <= 5) return 'spring';
+          if (m >= 6 && m <= 8) return 'summer';
+          if (m >= 9 && m <= 11) return 'autumn';
+          return 'winter';
+        }
+        function autoMode() {
+          try {
+            if (window.matchMedia) {
+              var mq = window.matchMedia('(prefers-color-scheme: dark)');
+              if (mq.matches) return 'dark';
+              if (mq.media === '(prefers-color-scheme: dark)') return 'light';
+            }
+          } catch (e) {}
+          var h = new Date().getHours();
+          return h < 6 || h >= 19 ? 'dark' : 'light';
+        }
+        var sp = 'auto';
+        var mp = 'auto';
+        try {
+          var s = localStorage.getItem(SK);
+          var d = localStorage.getItem(MK);
+          if (s && SEASONS[s]) sp = s;
+          if (d && MODES[d]) mp = d;
+        } catch (e) {}
+        var season = sp === 'auto' ? autoSeason() : sp;
+        var mode = mp === 'auto' ? autoMode() : mp;
+        var root = document.documentElement;
+        root.dataset.season = season;
+        root.dataset.mode = mode;
+        root.style.colorScheme = mode;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta && COLORS[season + '-' + mode]) {
+          meta.setAttribute('content', COLORS[season + '-' + mode]);
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

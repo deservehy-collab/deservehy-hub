@@ -1,0 +1,22 @@
+{
+  "name": "deservehy-hub",
+  "private": true,
+  "packageManager": "pnpm@12.6.0",
+  "scripts": {
+    "dev:server": "pnpm --filter server run dev",
+    "dev:web": "pnpm --filter web run dev",
+    "build": "pnpm --filter web run build",
+    "build:pages": "pnpm --filter web run build && node -e \"const fs=require('node:fs'); fs.copyFileSync('apps/web/dist/index.html','apps/web/dist/404.html')\"",
+    "export:static": "pnpm --filter server run export:static",
+    "db:generate": "pnpm --filter server run db:generate",
+    "db:migrate": "pnpm --filter server run db:migrate",
+    "db:seed": "pnpm --filter server run db:seed",
+    "db:setup": "pnpm --filter server run db:setup",
+    "db:backup": "pnpm --filter server run db:backup",
+    "sync:news": "pnpm --filter server run sync:news",
+    "sync:github": "pnpm --filter server run sync:github",
+    "sync:ai": "pnpm --filter server run sync:ai",
+    "test": "pnpm --filter server run test",
+    "typecheck": "pnpm -r run typecheck"
+  }
+}

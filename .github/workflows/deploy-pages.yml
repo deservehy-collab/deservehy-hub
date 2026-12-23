@@ -1,0 +1,101 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 北京时间每日 02:00 / 08:00 / 14:00 / 20:00 自动抓取、翻译、解析并更新站点
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Restore previous static data snapshot
+        uses: actions/cache@v4
+        with:
+          path: apps/web/public/static-data
+          key: static-data-${{ github.run_id }}
+          restore-keys: |
+            static-data-
+
+      - name: Sync data, translate (Baidu) and enrich GitHub (Zhipu GLM)
+        env:
+          DATABASE_URL: ./data/pages.db
+          ENABLE_CRON: 'false'
+          SYNC_TZ: Asia/Shanghai
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TIANAPI_KEY: ${{ secrets.TIANAPI_KEY }}
+          # 仅使用智谱免费 GLM（主 glm-4.7-flash + 同服务商免费 glm-4-flash-250414 兜底）
+          AI_BASE_URL: https://open.bigmodel.cn/api/paas/v4
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_MODEL: glm-4.7-flash
+          AI_FALLBACK_MODEL: glm-4-flash-250414
+          AI_CONCURRENCY: '1'
+          AI_REQUEST_INTERVAL_MS: '1000'
+          AI_BATCH_LIMIT: '30'
+          # 新闻双语翻译走百度翻译开放平台
+          BAIDU_TRANSLATE_APPID: ${{ secrets.BAIDU_TRANSLATE_APPID }}
+          BAIDU_TRANSLATE_KEY: ${{ secrets.BAIDU_TRANSLATE_KEY }}
+          BAIDU_TRANSLATE_MODE: ai
+        run: pnpm --filter server run export:static -- --sync
+
+      - name: Determine Pages base path
+        id: pages-base
+        run: |
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          if [[ "$REPO_NAME" == *.github.io ]]; then
+            echo "base=/" >> "$GITHUB_OUTPUT"
+          else
+            echo "base=/${REPO_NAME}/" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build static site
+        env:
+          VITE_STATIC_MODE: 'true'
+          VITE_BASE_PATH: ${{ steps.pages-base.outputs.base }}
+        run: pnpm build:pages
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

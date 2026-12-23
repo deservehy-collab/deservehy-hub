@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.local
+/data/
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+.taste-skill/
+.superpowers/
+apps/web/public/static-data/

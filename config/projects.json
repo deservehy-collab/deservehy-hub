@@ -1,0 +1,13 @@
+[
+  {
+    "slug": "assistant",
+    "title": "个人助手 (assistant)",
+    "tagline": "零第三方框架的 Android 个人效率工具（原生 WebView 壳 + 纯前端单页，数据全存本机）",
+    "description": "包含今日概览、任务与重复提醒、纯文本笔记、农历日历与倒数日、通知栏常驻任务，以及链接收件箱和抖音/B站无水印视频图片解析等本地工具。",
+    "techStack": ["Android", "Java", "WebView", "JavaScript", "HTML/CSS"],
+    "repoUrl": "https://github.com/deservehy-collab/assistant",
+    "demoUrl": null,
+    "sortOrder": 1,
+    "isVisible": true
+  }
+]

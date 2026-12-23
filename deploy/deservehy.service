@@ -1,0 +1,19 @@
+[Unit]
+Description=deservehy-hub personal news & GitHub trends server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/deservehy-hub
+EnvironmentFile=/opt/deservehy-hub/.env
+ExecStart=/usr/bin/env pnpm --filter server run start
+Restart=always
+RestartSec=5
+User=www-data
+Group=www-data
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/deservehy-hub/data
+
+[Install]
+WantedBy=multi-user.target
