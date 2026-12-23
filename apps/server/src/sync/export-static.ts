@@ -9,7 +9,7 @@ import {
   type Project,
   type PublicSource,
 } from '@hub/shared';
-import { and, asc, desc, eq, inArray, isNotNull } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, isNotNull, notInArray } from 'drizzle-orm';
 import { runAiEnrich } from '../ai/enrich.ts';
 import { REPO_ROOT } from '../config.ts';
 import { closeDatabase, db } from '../db/index.ts';
@@ -189,8 +189,10 @@ function syncProjectsFromConfig() {
   const entries = readJsonFile<ProjectConfigEntry[]>(PROJECTS_CONFIG_PATH);
   if (!Array.isArray(entries)) return;
 
+  const configuredSlugs: string[] = [];
   for (const entry of entries) {
     if (!entry?.slug || !entry?.title) continue;
+    configuredSlugs.push(entry.slug);
     db.insert(projects)
       .values({
         slug: entry.slug,
@@ -217,6 +219,12 @@ function syncProjectsFromConfig() {
         },
       })
       .run();
+  }
+
+  if (configuredSlugs.length > 0) {
+    db.delete(projects).where(notInArray(projects.slug, configuredSlugs)).run();
+  } else {
+    db.delete(projects).run();
   }
 }
 

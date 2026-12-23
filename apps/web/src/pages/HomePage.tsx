@@ -212,7 +212,7 @@ export function HomePage() {
 
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <SafeExternalLink
-              href="https://github.com/deservehy"
+              href="https://github.com/deservehy-collab"
               className="inline-flex h-8.5 items-center gap-1 rounded-full border border-border-strong bg-surface/80 px-4 text-xs font-medium text-ink transition-colors hover:border-ink"
             >
               GitHub

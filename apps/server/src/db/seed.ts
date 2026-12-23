@@ -81,26 +81,6 @@ const INITIAL_PROJECTS: NewProjectRow[] = [
     sortOrder: 1,
     isVisible: true,
   },
-  {
-    slug: 'deservehy-hub',
-    title: 'deservehy-hub',
-    tagline: '轻量个人资讯与项目展示网站（本站）',
-    description:
-      '基于 pnpm Monorepo 构建的单进程轻量站点，包含国内外新闻聚合、GitHub 每日热点与个人项目展示，使用 SQLite 存储数据。',
-    techStackJson: JSON.stringify([
-      'React 19',
-      'Vite 8',
-      'Tailwind CSS v4',
-      'Hono v5',
-      'Drizzle ORM',
-      'SQLite',
-      'Zod v4',
-    ]),
-    repoUrl: null,
-    demoUrl: null,
-    sortOrder: 2,
-    isVisible: true,
-  },
 ];
 
 export function runSeed(): { sourceCount: number; projectCount: number } {

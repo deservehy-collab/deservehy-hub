@@ -53,7 +53,7 @@ export function AboutPage({ meta }: AboutPageProps) {
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <SafeExternalLink
-                  href="https://github.com/deservehy"
+                  href="https://github.com/deservehy-collab"
                   className="inline-flex h-8 items-center gap-1 rounded-full border border-border-strong bg-surface px-3.5 text-xs font-medium text-ink transition-colors hover:border-ink"
                 >
                   GitHub
@@ -94,7 +94,12 @@ export function AboutPage({ meta }: AboutPageProps) {
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
                         <h3 className="text-[15.5px] font-semibold text-ink">
-                          {project.title}
+                          <SafeExternalLink
+                            href={project.repoUrl ?? project.demoUrl}
+                            className="transition-colors hover:text-accent"
+                          >
+                            {project.title}
+                          </SafeExternalLink>
                         </h3>
                         <p className="mt-1 text-[13.5px] font-medium text-ink-secondary">
                           {project.tagline}
@@ -105,9 +110,9 @@ export function AboutPage({ meta }: AboutPageProps) {
                         {project.repoUrl && (
                           <SafeExternalLink
                             href={project.repoUrl}
-                            className="inline-flex h-7.5 items-center gap-1 rounded-full border border-border-strong bg-surface px-3 text-xs font-medium text-ink transition-colors hover:border-ink"
+                            className="inline-flex h-8 items-center gap-1 rounded-full border border-border-strong bg-surface px-3 text-xs font-medium text-ink transition-colors hover:border-ink"
                           >
-                            GitHub
+                            项目链接
                             <ArrowUpRightIcon className="h-3.5 w-3.5 text-ink-muted" />
                           </SafeExternalLink>
                         )}
@@ -126,6 +131,18 @@ export function AboutPage({ meta }: AboutPageProps) {
                     <p className="mt-2 max-w-[64ch] text-[13.5px] leading-[1.75] text-ink-secondary">
                       {project.description}
                     </p>
+
+                    {project.repoUrl && (
+                      <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs">
+                        <span className="text-ink-muted">项目链接：</span>
+                        <SafeExternalLink
+                          href={project.repoUrl}
+                          className="break-all font-mono text-accent underline-offset-4 transition-colors hover:underline"
+                        >
+                          {project.repoUrl}
+                        </SafeExternalLink>
+                      </div>
+                    )}
 
                     {project.techStack.length > 0 && (
                       <div
@@ -147,16 +164,6 @@ export function AboutPage({ meta }: AboutPageProps) {
               </ul>
             </section>
           )}
-
-          <section className="space-y-3">
-            <h2 className="text-sm font-semibold text-ink">关于本站的设计</h2>
-            <p className="max-w-[64ch] text-sm leading-[1.85] text-ink-secondary">
-              架构上坚持轻量与克制：单 Node.js 进程（Hono v5）+ 单文件 SQLite（Drizzle ORM）+ 纯静态 React 19 前端，不引入多余中间件，在 2 核 2G Linux 服务器上也能安心常驻。
-            </p>
-            <p className="max-w-[64ch] text-sm leading-[1.85] text-ink-secondary">
-              视觉上支持春夏秋冬 4 套主题与白天/黑夜切换，默认随月份与系统偏好自动匹配，也可以在右上角随时手动切换或一键恢复自动。
-            </p>
-          </section>
         </div>
 
         <aside className="space-y-8">
